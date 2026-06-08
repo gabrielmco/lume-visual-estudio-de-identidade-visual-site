@@ -5,39 +5,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 document.addEventListener("DOMContentLoaded", () => {
   let isMobile = window.innerWidth <= 900;
 
-  const scrollSettings = isMobile
-    ? {
-        duration: 1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        smoothTouch: true,
-        touchMultiplier: 1.5,
-        infinite: false,
-        lerp: 0.05,
-        wheelMultiplier: 1,
-        orientation: "vertical",
-        smoothWheel: true,
-        syncTouch: true,
-      }
-    : {
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-        lerp: 0.1,
-        wheelMultiplier: 1,
-        orientation: "vertical",
-        smoothWheel: true,
-        syncTouch: true,
-      };
+  const createScrollSettings = () => ({
+    duration: isMobile ? 1.05 : 1.35,
+    easing: (t) => 1 - Math.pow(1 - t, isMobile ? 3 : 3.5),
+    direction: "vertical",
+    gestureDirection: "vertical",
+    smooth: true,
+    smoothTouch: isMobile,
+    touchMultiplier: isMobile ? 1.25 : 1.6,
+    infinite: false,
+    lerp: isMobile ? 0.075 : 0.075,
+    wheelMultiplier: isMobile ? 1 : 0.9,
+    orientation: "vertical",
+    smoothWheel: true,
+    syncTouch: isMobile,
+  });
 
-  let lenis = new Lenis(scrollSettings);
+  let lenis = new Lenis(createScrollSettings());
 
   lenis.on("scroll", ScrollTrigger.update);
 
@@ -53,40 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (wasMobile !== isMobile) {
       lenis.destroy();
-
-      const newScrollSettings = isMobile
-        ? {
-            duration: 1,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: "vertical",
-            gestureDirection: "vertical",
-            smooth: true,
-            smoothTouch: true,
-            touchMultiplier: 1.5,
-            infinite: false,
-            lerp: 0.05,
-            wheelMultiplier: 1,
-            orientation: "vertical",
-            smoothWheel: true,
-            syncTouch: true,
-          }
-        : {
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: "vertical",
-            gestureDirection: "vertical",
-            smooth: true,
-            smoothTouch: false,
-            touchMultiplier: 2,
-            infinite: false,
-            lerp: 0.1,
-            wheelMultiplier: 1,
-            orientation: "vertical",
-            smoothWheel: true,
-            syncTouch: true,
-          };
-
-      lenis = new Lenis(newScrollSettings);
+      lenis = new Lenis(createScrollSettings());
       lenis.on("scroll", ScrollTrigger.update);
     }
   };

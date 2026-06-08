@@ -49,7 +49,7 @@
 }
 
 .work-header .work-footer .work-footer-symbols {
-  height: 1rem;
+  height: max-content;
 }
 
 /* work - work items */

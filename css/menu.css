@@ -20,6 +20,16 @@ nav .logo {
 nav .logo a {
   color: var(--bg);
   user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+nav .logo .logo-mark {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
 }
 
 nav .menu-toggle-btn {

@@ -52,7 +52,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  height: 1rem;
+  height: max-content;
 }
 
 @media (max-width: 1000px) {
@@ -67,13 +67,20 @@
 
   .contact .contact-card {
     width: 100%;
+    max-width: calc(100vw - 4em);
     justify-content: center;
     align-items: center;
     text-align: center;
   }
 
+  .contact .contact-card-header-main {
+    width: 100%;
+    align-items: center;
+  }
+
   .contact .contact-card-header-main p {
     width: 100%;
+    max-width: 22rem;
   }
 
   .contact .contact-symbol {

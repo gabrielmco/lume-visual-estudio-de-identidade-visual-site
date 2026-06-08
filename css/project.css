@@ -57,7 +57,7 @@
 }
 
 .project-hero .project-hero-footer .project-hero-footer-symbols {
-  height: 1rem;
+  height: max-content;
 }
 
 /* project - preview gallery */

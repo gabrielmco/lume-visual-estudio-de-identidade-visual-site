@@ -261,6 +261,10 @@
     transform: translateX(0%);
   }
 
+  .hero .hero-footer .hero-footer-tags {
+    display: none;
+  }
+
   .featured-work {
     padding: 4em 0;
   }
